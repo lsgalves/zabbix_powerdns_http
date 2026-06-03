@@ -1,0 +1,1845 @@
+zabbix_export:
+  version: '7.4'
+  template_groups:
+    - uuid: a571c0d144b14fd4a87a9d9b2aa9fcd6
+      name: Templates/Applications
+  templates:
+    - uuid: 677c31db766b49a3b4713bcf3a1d4d21
+      template: 'PowerDNS Authoritative Server by Zabbix Agent 2'
+      name: 'PowerDNS Authoritative Server by Zabbix Agent 2'
+      description: |
+        Get PowerDNS Authoritative Server metrics from integrated webserver in prometheus format.
+        https://doc.powerdns.com/authoritative/http-api/index.html#metrics-endpoint
+      groups:
+        - name: Templates/Applications
+      items:
+        - uuid: 86141a34197141d9978d0e7e24a7da56
+          name: 'PowerDNS: Backend latency'
+          type: DEPENDENT
+          key: pdns.auth_backend_latency
+          history: 7d
+          description: 'Average number of microseconds needed for a backend lookup'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_backend_latency
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 69814faf615246b5b023b39ac4f1743d
+          name: 'PowerDNS: Backend queries'
+          type: DEPENDENT
+          key: pdns.auth_backend_queries
+          history: 7d
+          description: 'Number of queries sent to the backend(s)'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_backend_queries
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 403ac0f50c28473caf84a664e127caf6
+          name: 'PowerDNS: Cache latency'
+          type: DEPENDENT
+          key: pdns.auth_cache_latency
+          history: 7d
+          description: 'Average number of microseconds needed for a packet cache lookup'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_cache_latency
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 71bc90461b5045e4a523815e1b9a589f
+          name: 'PowerDNS: Corrupt packets'
+          type: DEPENDENT
+          key: pdns.auth_corrupt_packets
+          history: 7d
+          description: 'Number of corrupt packets received'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_corrupt_packets
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+          triggers:
+            - uuid: 5be21ba2cd634365bfc288d33ebd6ea5
+              expression: 'min(/PowerDNS Authoritative Server by Zabbix Agent 2/pdns.auth_corrupt_packets,5m)>200'
+              name: 'PowerDNS: Corrupt packets detected for 5m'
+              priority: WARNING
+        - uuid: f083e7a836a5484d93568c998d554e04
+          name: 'PowerDNS: CPU iowait'
+          type: DEPENDENT
+          key: pdns.auth_cpu_iowait
+          history: 7d
+          description: 'Time spent waiting for I/O to complete by the whole system, in units of USER_HZ'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_cpu_iowait
+                - value
+                - ''
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: d730cf85b209407d87fee08b9444f585
+          name: 'PowerDNS: CPU steal'
+          type: DEPENDENT
+          key: pdns.auth_cpu_steal
+          history: 7d
+          description: 'Stolen time, which is the time spent by the whole system in other operating systems when running in a virtualized environment, in units of USER_HZ'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_cpu_steal
+                - value
+                - ''
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: d8a757b96aec413aa66cc93f5e9b8763
+          name: 'PowerDNS: Deferred cache inserts'
+          type: DEPENDENT
+          key: pdns.auth_deferred_cache_inserts
+          history: 7d
+          description: 'Amount of cache inserts that were deferred because of maintenance'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_deferred_cache_inserts
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: e8be61923c6748949e02b1bb7e55ed45
+          name: 'PowerDNS: Deferred cache lookup'
+          type: DEPENDENT
+          key: pdns.auth_deferred_cache_lookup
+          history: 7d
+          description: 'Amount of cache lookups that were deferred because of maintenance'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_deferred_cache_lookup
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 44dab5c63f5e4be286295b8880db209f
+          name: 'PowerDNS: Deferred packetcache inserts'
+          type: DEPENDENT
+          key: pdns.auth_deferred_packetcache_inserts
+          history: 7d
+          description: 'Amount of packet cache inserts that were deferred because of maintenance'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_deferred_packetcache_inserts
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 05939c2fe2eb4bb39a71f0e470c5e5d0
+          name: 'PowerDNS: Deferred packetcache lookup'
+          type: DEPENDENT
+          key: pdns.auth_deferred_packetcache_lookup
+          history: 7d
+          description: 'Amount of packet cache lookups that were deferred because of maintenance'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_deferred_packetcache_lookup
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 40dab27bd5a2404b86fdcb56bc681aa0
+          name: 'PowerDNS: DNS update answers'
+          type: DEPENDENT
+          key: pdns.auth_dnsupdate_answers
+          history: 7d
+          description: 'DNS update packets successfully answered.'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_dnsupdate_answers
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: fda8d3f4c54e415884ae5a04198cd4a5
+          name: 'PowerDNS: DNS update changes'
+          type: DEPENDENT
+          key: pdns.auth_dnsupdate_changes
+          history: 7d
+          description: 'DNS update changes to records in total.'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_dnsupdate_changes
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 5460ca878d1a462e80a682b5a89aede8
+          name: 'PowerDNS: DNS update queries'
+          type: DEPENDENT
+          key: pdns.auth_dnsupdate_queries
+          history: 7d
+          description: 'DNS update packets received.'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_dnsupdate_queries
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: eab019f5296548698bd4f3b0829314b9
+          name: 'PowerDNS: DNS update refused'
+          type: DEPENDENT
+          key: pdns.auth_dnsupdate_refused
+          history: 7d
+          description: 'DNS update packets that are refused.'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_dnsupdate_refused
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 0406ddc1a79f4957abae6478837fc8c2
+          name: 'PowerDNS: fd usage'
+          type: DEPENDENT
+          key: pdns.auth_fd_usage
+          history: 7d
+          description: 'Number of open filedescriptors'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_fd_usage
+                - value
+                - ''
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 7855f95068974faab0fc1bc31cbd8437
+          name: 'PowerDNS: Incoming notifications'
+          type: DEPENDENT
+          key: pdns.auth_incoming_notifications
+          history: 7d
+          description: 'NOTIFY packets received.'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_incoming_notifications
+                - value
+                - ''
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 8845273387874750afbf644da7f34551
+          name: 'PowerDNS: Version'
+          type: DEPENDENT
+          key: pdns.auth_info
+          history: 7d
+          value_type: CHAR
+          description: 'Version of the PowerDNS'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_info
+                - label
+                - version
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: bf181f4ce1584e19b0a0ef0b015364f0
+          name: 'PowerDNS: Key cache size'
+          type: DEPENDENT
+          key: pdns.auth_key_cache_size
+          history: 7d
+          description: 'Number of entries in the key cache'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_key_cache_size
+                - value
+                - ''
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 1f1e57851c3a426695cd95f85309680f
+          name: 'PowerDNS: Latency'
+          type: DEPENDENT
+          key: pdns.auth_latency
+          history: 7d
+          description: 'Average number of microseconds needed to answer a question'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_latency
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+          triggers:
+            - uuid: 3a0ac1c0538a44c3a96dc4bb5678dae1
+              expression: 'last(/PowerDNS Authoritative Server by Zabbix Agent 2/pdns.auth_latency)>=400'
+              name: 'PowerDNS: Latency is too high'
+              priority: AVERAGE
+        - uuid: 23d08df00e694e6883a806da2bad99d1
+          name: 'PowerDNS: Meta cache size'
+          type: DEPENDENT
+          key: pdns.auth_meta_cache_size
+          history: 7d
+          description: 'Number of entries in the metadata cache'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_meta_cache_size
+                - value
+                - ''
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 739d0ddcaadc46f5a1e7fe452ba056c3
+          name: 'PowerDNS: NOERROR packets'
+          type: DEPENDENT
+          key: pdns.auth_noerror_packets
+          history: 7d
+          description: 'Number of times a NOERROR packet was sent out'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_noerror_packets
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 6eba75267b274c8fbfd1a6e9a1046918
+          name: 'PowerDNS: NXDOMAIN packets'
+          type: DEPENDENT
+          key: pdns.auth_nxdomain_packets
+          history: 7d
+          description: 'Number of times an NXDOMAIN packet was sent out'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_nxdomain_packets
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 0a533c640b0c40fdbe7302a55917da33
+          name: 'PowerDNS: Open TCP connections'
+          type: DEPENDENT
+          key: pdns.auth_open_tcp_connections
+          history: 7d
+          description: 'Number of currently open TCP connections'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_open_tcp_connections
+                - value
+                - ''
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: fc849eacd1634fe6898f66aabd687758
+          name: 'PowerDNS: Overload drops'
+          type: DEPENDENT
+          key: pdns.auth_overload_drops
+          history: 7d
+          description: 'Queries dropped because backends overloaded'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_overload_drops
+                - value
+                - ''
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+          triggers:
+            - uuid: 9c8c01b875424f2d9304964f7449d7ce
+              expression: 'last(/PowerDNS Authoritative Server by Zabbix Agent 2/pdns.auth_overload_drops)>0'
+              name: 'PowerDNS: Overload drops detected'
+              priority: HIGH
+        - uuid: 1e5357a370114f92a40f60ca0ab857bf
+          name: 'PowerDNS: Packetcache hit'
+          type: DEPENDENT
+          key: pdns.auth_packetcache_hit
+          history: 7d
+          description: 'Number of hits on the packet cache'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_packetcache_hit
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: af1b135dada84ae7b674a6c84e21818c
+          name: 'PowerDNS: Packetcache miss'
+          type: DEPENDENT
+          key: pdns.auth_packetcache_miss
+          history: 7d
+          description: 'Number of misses on the packet cache'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_packetcache_miss
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 4d66a8dca83e404796bd7e622c82035d
+          name: 'PowerDNS: Packetcache size'
+          type: DEPENDENT
+          key: pdns.auth_packetcache_size
+          history: 7d
+          description: 'Number of entries in the packet cache'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_packetcache_size
+                - value
+                - ''
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 7801a8e081be4500839a98b8f5784aae
+          name: 'PowerDNS: qsize q'
+          type: DEPENDENT
+          key: pdns.auth_qsize_q
+          history: 7d
+          description: 'Number of questions waiting for database attention'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_qsize_q
+                - value
+                - ''
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+          triggers:
+            - uuid: b15c0b1140f54c3f8f1e6aec0e0a8879
+              expression: 'last(/PowerDNS Authoritative Server by Zabbix Agent 2/pdns.auth_qsize_q)>=5'
+              name: 'PowerDNS: Questions waiting for database is too high'
+              priority: AVERAGE
+        - uuid: b34cd5a458cf4d67a076a79dac2dfcab
+          name: 'PowerDNS: Query cache hit'
+          type: DEPENDENT
+          key: pdns.auth_query_cache_hit
+          history: 7d
+          description: 'Number of hits on the query cache'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_query_cache_hit
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: ef32d353360642a5bef36fbdda46c6eb
+          name: 'PowerDNS: Query cache miss'
+          type: DEPENDENT
+          key: pdns.auth_query_cache_miss
+          history: 7d
+          description: 'Number of misses on the query cache'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_query_cache_miss
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 7db02d070e784122a675a73b2998fa32
+          name: 'PowerDNS: Query cache size'
+          type: DEPENDENT
+          key: pdns.auth_query_cache_size
+          history: 7d
+          description: 'Number of entries in the query cache'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_query_cache_size
+                - value
+                - ''
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: fd2af152e84446dd90c1c408f78dfa4c
+          name: 'PowerDNS: Recursion desired queries'
+          type: DEPENDENT
+          key: pdns.auth_rd_queries
+          history: 7d
+          description: 'Number of recursion desired questions'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_rd_queries
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 14d779f66c01402f805d9e9b833fe22d
+          name: 'PowerDNS: Real memory usage'
+          type: DEPENDENT
+          key: pdns.auth_real_memory_usage
+          history: 7d
+          units: bytes
+          description: 'Actual unique use of memory in bytes (approx)'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_real_memory_usage
+                - value
+                - ''
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: e4560b553aec403885d534863b1cf717
+          name: 'PowerDNS: Receive latency'
+          type: DEPENDENT
+          key: pdns.auth_receive_latency
+          history: 7d
+          description: 'Average number of microseconds needed to receive a query'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_receive_latency
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 250b0554b0ac4888932d2dabd9492914
+          name: 'PowerDNS: Recursing answers'
+          type: DEPENDENT
+          key: pdns.auth_recursing_answers
+          history: 7d
+          description: 'Number of recursive answers sent out'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_recursing_answers
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: c449292b051d43a29fc6c90acbc51ba3
+          name: 'PowerDNS: Recursing questions'
+          type: DEPENDENT
+          key: pdns.auth_recursing_questions
+          history: 7d
+          description: 'Number of questions sent to recursor'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_recursing_questions
+                - value
+                - ''
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 3d8b194fedef4124847d20f2826c3815
+          name: 'PowerDNS: Recursion unanswered'
+          type: DEPENDENT
+          key: pdns.auth_recursion_unanswered
+          history: 7d
+          description: 'Number of packets unanswered by configured recursor'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_recursion_unanswered
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 659021b4880b4d4b8de820b775e23c04
+          name: 'PowerDNS: Ring logmessages capacity'
+          type: DEPENDENT
+          key: pdns.auth_ring_logmessages_capacity
+          history: 7d
+          description: 'Maximum number of entries in the logmessages ring'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_ring_logmessages_capacity
+                - value
+                - ''
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 09d6cf87b82c45c3a64d5d214eab8650
+          name: 'PowerDNS: Ring logmessages size'
+          type: DEPENDENT
+          key: pdns.auth_ring_logmessages_size
+          history: 7d
+          description: 'Number of entries in the logmessages ring'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_ring_logmessages_size
+                - value
+                - ''
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: d7b122c19d224af2a523a6989a9f3d59
+          name: 'PowerDNS: Ring NOERROR queries capacity'
+          type: DEPENDENT
+          key: pdns.auth_ring_noerror_queries_capacity
+          history: 7d
+          description: 'Maximum number of entries in the noerror-queries ring'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_ring_noerror_queries_capacity
+                - value
+                - ''
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: d60d225dd50a441785cf33fbc483d8dd
+          name: 'PowerDNS: Ring noerror queries size'
+          type: DEPENDENT
+          key: pdns.auth_ring_noerror_queries_size
+          history: 7d
+          description: 'Number of entries in the noerror-queries ring'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_ring_noerror_queries_size
+                - value
+                - ''
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 4a9dce0f8ad24299bab05dc302798086
+          name: 'PowerDNS: Ring nxdomain queries capacity'
+          type: DEPENDENT
+          key: pdns.auth_ring_nxdomain_queries_capacity
+          history: 7d
+          description: 'Maximum number of entries in the nxdomain-queries ring'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_ring_nxdomain_queries_capacity
+                - value
+                - ''
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 87a4a1ab53e34ffcba3072ddfc9eb6b2
+          name: 'PowerDNS: Ring nxdomain queries size'
+          type: DEPENDENT
+          key: pdns.auth_ring_nxdomain_queries_size
+          history: 7d
+          description: 'Number of entries in the nxdomain-queries ring'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_ring_nxdomain_queries_size
+                - value
+                - ''
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 60b194878d3f40ddb70dd41ff8297b2f
+          name: 'PowerDNS: Ring queries capacity'
+          type: DEPENDENT
+          key: pdns.auth_ring_queries_capacity
+          history: 7d
+          description: 'Maximum number of entries in the queries ring'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_ring_queries_capacity
+                - value
+                - ''
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: e444d699cc5b403f970ac10dfc3de634
+          name: 'PowerDNS: Ring queries size'
+          type: DEPENDENT
+          key: pdns.auth_ring_queries_size
+          history: 7d
+          description: 'Number of entries in the queries ring'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_ring_queries_size
+                - value
+                - ''
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: cd207ac5517645beae24b4407a036c08
+          name: 'PowerDNS: Ring remotes capacity'
+          type: DEPENDENT
+          key: pdns.auth_ring_remotes_capacity
+          history: 7d
+          description: 'Maximum number of entries in the remotes ring'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_ring_remotes_capacity
+                - value
+                - ''
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 401940bd2f184b4ba6c7f2ab9d8f1ebf
+          name: 'PowerDNS: Ring remotes corrupt capacity'
+          type: DEPENDENT
+          key: pdns.auth_ring_remotes_corrupt_capacity
+          history: 7d
+          description: 'Maximum number of entries in the remotes-corrupt ring'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_ring_remotes_corrupt_capacity
+                - value
+                - ''
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 078a34525b1f46829a1ef2bc1a5d21a3
+          name: 'PowerDNS: Ring remotes corrupt size'
+          type: DEPENDENT
+          key: pdns.auth_ring_remotes_corrupt_size
+          history: 7d
+          description: 'Number of entries in the remotes-corrupt ring'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_ring_remotes_corrupt_size
+                - value
+                - ''
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 03f528d57aa5491da4cf7d3cd27e718b
+          name: 'PowerDNS: Ring remotes size'
+          type: DEPENDENT
+          key: pdns.auth_ring_remotes_size
+          history: 7d
+          description: 'Number of entries in the remotes ring'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_ring_remotes_size
+                - value
+                - ''
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 804693b7edb24c2a8608e85f63fe2efb
+          name: 'PowerDNS: Ring remotes unauth capacity'
+          type: DEPENDENT
+          key: pdns.auth_ring_remotes_unauth_capacity
+          history: 7d
+          description: 'Maximum number of entries in the remotes-unauth ring'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_ring_remotes_unauth_capacity
+                - value
+                - ''
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: c9fa0be53ee84c659f86720bf66db008
+          name: 'PowerDNS: Ring remotes unauth size'
+          type: DEPENDENT
+          key: pdns.auth_ring_remotes_unauth_size
+          history: 7d
+          description: 'Number of entries in the remotes-unauth ring'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_ring_remotes_unauth_size
+                - value
+                - ''
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 35b0028c37c040a7b7740fdb977bcf26
+          name: 'PowerDNS: Ring servfail queries capacity'
+          type: DEPENDENT
+          key: pdns.auth_ring_servfail_queries_capacity
+          history: 7d
+          description: 'Maximum number of entries in the servfail-queries ring'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_ring_servfail_queries_capacity
+                - value
+                - ''
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: f304a9206f064957aa8ec9cf1b4b3b6e
+          name: 'PowerDNS: Ring servfail queries size'
+          type: DEPENDENT
+          key: pdns.auth_ring_servfail_queries_size
+          history: 7d
+          description: 'Number of entries in the servfail-queries ring'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_ring_servfail_queries_size
+                - value
+                - ''
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 019d4c4e12dd461580c99830607fe590
+          name: 'PowerDNS: Ring unauth queries capacity'
+          type: DEPENDENT
+          key: pdns.auth_ring_unauth_queries_capacity
+          history: 7d
+          description: 'Maximum number of entries in the unauth-queries ring'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_ring_unauth_queries_capacity
+                - value
+                - ''
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 91735ae12e3541a89e171906c0b01e65
+          name: 'PowerDNS: Ring unauth queries size'
+          type: DEPENDENT
+          key: pdns.auth_ring_unauth_queries_size
+          history: 7d
+          description: 'Number of entries in the unauth-queries ring'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_ring_unauth_queries_size
+                - value
+                - ''
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 2ea8c0f8369b419f9ab60c6e9d85fa2c
+          name: 'PowerDNS: Security status'
+          type: DEPENDENT
+          key: pdns.auth_security_status
+          history: 7d
+          description: 'Security status based on regular polling'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_security_status
+                - value
+                - ''
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 84b8e29364a3407aac16f2ea4df62b03
+          name: 'PowerDNS: Send latency'
+          type: DEPENDENT
+          key: pdns.auth_send_latency
+          history: 7d
+          description: 'Average number of microseconds needed to send the answer'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_send_latency
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 113917d659744a6b9f5854fbd3611d83
+          name: 'PowerDNS: Servfail packets'
+          type: DEPENDENT
+          key: pdns.auth_servfail_packets
+          history: 7d
+          description: 'Number of times a server-failed packet was sent out'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_servfail_packets
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 9fe1f05bb5524694bf1c7a566bf45c9b
+          name: 'PowerDNS: Signatures'
+          type: DEPENDENT
+          key: pdns.auth_signatures
+          history: 7d
+          description: 'Number of DNSSEC signatures made'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_signatures
+                - value
+                - ''
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 5e746413052649cbac330d6268ed6d34
+          name: 'PowerDNS: Signature cache size'
+          type: DEPENDENT
+          key: pdns.auth_signature_cache_size
+          history: 7d
+          description: 'Number of entries in the signature cache'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_signature_cache_size
+                - value
+                - ''
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: dff4420f8c954e06b41a567973191755
+          name: 'PowerDNS: sys msec'
+          type: DEPENDENT
+          key: pdns.auth_sys_msec
+          history: 7d
+          description: 'Number of msec spent in system time'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_sys_msec
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: f5ae9a0118f144d7b707ba938b491887
+          name: 'PowerDNS: TCP4 answers'
+          type: DEPENDENT
+          key: pdns.auth_tcp4_answers
+          history: 7d
+          description: 'Number of IPv4 answers sent out over TCP'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_tcp4_answers
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 8cf76962201a4362a1f4765d5a0a33e1
+          name: 'PowerDNS: TCP4 answers bytes'
+          type: DEPENDENT
+          key: pdns.auth_tcp4_answers_bytes
+          history: 7d
+          units: Bytes
+          description: 'Total size of answers sent out over TCPv4'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_tcp4_answers_bytes
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 6f6dcb28c0a841aeb7dc92d5a69289b7
+          name: 'PowerDNS: TCP4 queries'
+          type: DEPENDENT
+          key: pdns.auth_tcp4_queries
+          history: 7d
+          description: 'Number of IPv4 TCP queries received'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_tcp4_queries
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 4f05f242a20c44cf8ca6ba71acea9a50
+          name: 'PowerDNS: TCP6 answers'
+          type: DEPENDENT
+          key: pdns.auth_tcp6_answers
+          history: 7d
+          description: 'Number of IPv6 answers sent out over TCP'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_tcp6_answers
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: b7fde34f566d4399a84cd454ec3f9f5f
+          name: 'PowerDNS: TCP6 answers bytes'
+          type: DEPENDENT
+          key: pdns.auth_tcp6_answers_bytes
+          history: 7d
+          units: Bytes
+          description: 'Total size of answers sent out over TCPv6'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_tcp6_answers_bytes
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: ad6ce0c05f694e358bb166fc2741f5ac
+          name: 'PowerDNS: TCP6 queries'
+          type: DEPENDENT
+          key: pdns.auth_tcp6_queries
+          history: 7d
+          description: 'Number of IPv6 TCP queries received'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_tcp6_queries
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 49b666189264466281f5a6936c1e40a2
+          name: 'PowerDNS: TCP answers'
+          type: DEPENDENT
+          key: pdns.auth_tcp_answers
+          history: 7d
+          description: 'Number of answers sent out over TCP'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_tcp_answers
+                - value
+                - ''
+            - type: CHANGE_PER_SECOND
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 20d9593947af4557aaeda381345bc2a7
+          name: 'PowerDNS: TCP answers bytes'
+          type: DEPENDENT
+          key: pdns.auth_tcp_answers_bytes
+          history: 7d
+          units: Bytes
+          description: 'Total size of answers sent out over TCP'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_tcp_answers_bytes
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 9772dfb88f134417bb12af84f132a864
+          name: 'PowerDNS: TCP cookie queries'
+          type: DEPENDENT
+          key: pdns.auth_tcp_cookie_queries
+          history: 7d
+          description: 'Number of TCP queries received with the COOKIE option'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_tcp_cookie_queries
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: d62433eb1b0f46b98621b306c8f399d4
+          name: 'PowerDNS: TCP queries'
+          type: DEPENDENT
+          key: pdns.auth_tcp_queries
+          history: 7d
+          description: 'Number of TCP queries received'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_tcp_queries
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 43524459c7b14a26852dd9d57dd07c44
+          name: 'PowerDNS: TimedOut packets'
+          type: DEPENDENT
+          key: pdns.auth_timedout_packets
+          history: 7d
+          description: 'Number of packets which weren''t answered within timeout set'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_timedout_packets
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+          triggers:
+            - uuid: f95cd901378b4bc499db2d2a56f06f56
+              expression: 'last(/PowerDNS Authoritative Server by Zabbix Agent 2/pdns.auth_timedout_packets)>0'
+              name: 'PowerDNS: TimedOut packets detected'
+              priority: HIGH
+        - uuid: 9e33e09f0d3b4bb1ae6f31a5b630811c
+          name: 'PowerDNS: UDP4 answers'
+          type: DEPENDENT
+          key: pdns.auth_udp4_answers
+          history: 7d
+          description: 'Number of IPv4 answers sent out over UDP'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_udp4_answers
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: e1cf0c2d84c840b0930b4be33af7efae
+          name: 'PowerDNS: UDP4 answers bytes'
+          type: DEPENDENT
+          key: pdns.auth_udp4_answers_bytes
+          history: 7d
+          units: Bytes
+          description: 'Total size of answers sent out over UDPv4'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_udp4_answers_bytes
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 3384e018940a4ca99629f0219b97cbea
+          name: 'PowerDNS: UDP4 queries'
+          type: DEPENDENT
+          key: pdns.auth_udp4_queries
+          history: 7d
+          description: 'Number of IPv4 UDP queries received'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_udp4_queries
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 5431716c024d4419a85e1fcb8c265071
+          name: 'PowerDNS: UDP6 answers'
+          type: DEPENDENT
+          key: pdns.auth_udp6_answers
+          history: 7d
+          description: 'Number of IPv6 answers sent out over UDP'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_udp6_answers
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: ac89d80d259e4979b2e43071be5ce023
+          name: 'PowerDNS: UDP6 answers bytes'
+          type: DEPENDENT
+          key: pdns.auth_udp6_answers_bytes
+          history: 7d
+          units: Bytes
+          description: 'Total size of answers sent out over UDPv6'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_udp6_answers_bytes
+                - value
+                - ''
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 06665cf544a34cf49ef1a914e6a04453
+          name: 'PowerDNS: UDP6 in csum errors'
+          type: DEPENDENT
+          key: pdns.auth_udp6_in_csum_errors
+          history: 7d
+          description: 'UDP ''in checksum'' errors over IPv6'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_udp6_in_csum_errors
+                - value
+                - ''
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 9ade5941c62248bea2b966e2281dd247
+          name: 'PowerDNS: UDP6 in errors'
+          type: DEPENDENT
+          key: pdns.auth_udp6_in_errors
+          history: 7d
+          description: 'UDP ''in'' errors over IPv6'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_udp6_in_errors
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 8a24a0a3dd3b41eb99265b85f73cff3f
+          name: 'PowerDNS: UDP6 noport errors'
+          type: DEPENDENT
+          key: pdns.auth_udp6_noport_errors
+          history: 7d
+          description: 'UDP ''noport'' errors over IPv6'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_udp6_noport_errors
+                - value
+                - ''
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: e7b0084c5c7a48eeaa89926ac08325db
+          name: 'PowerDNS: UDP6 queries'
+          type: DEPENDENT
+          key: pdns.auth_udp6_queries
+          history: 7d
+          description: 'Number of IPv6 UDP queries received'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_udp6_queries
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: db8fc274ddc9426689808f79055e9b33
+          name: 'PowerDNS: UDP6 recvbuf errors'
+          type: DEPENDENT
+          key: pdns.auth_udp6_recvbuf_errors
+          history: 7d
+          description: 'UDP ''recvbuf'' errors over IPv6'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_udp6_recvbuf_errors
+                - value
+                - ''
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 7b120f42ce354f17ba549dd7957dcadd
+          name: 'PowerDNS: UDP6 sndbuf errors'
+          type: DEPENDENT
+          key: pdns.auth_udp6_sndbuf_errors
+          history: 7d
+          description: 'UDP ''sndbuf'' errors over IPv6'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_udp6_sndbuf_errors
+                - value
+                - ''
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: d5f84e7076d546d292be9c6e8dde615c
+          name: 'PowerDNS: UDP answers'
+          type: DEPENDENT
+          key: pdns.auth_udp_answers
+          history: 7d
+          description: 'Number of answers sent out over UDP'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_udp_answers
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 9ea82733d2504b84aab1c4fb106d053a
+          name: 'PowerDNS: UDP answers bytes'
+          type: DEPENDENT
+          key: pdns.auth_udp_answers_bytes
+          history: 7d
+          units: Bytes
+          description: 'Total size of answers sent out over UDP'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_udp_answers_bytes
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 9b5b8b9604184502bfc8ce31f538dcdb
+          name: 'PowerDNS: UDP cookie queries'
+          type: DEPENDENT
+          key: pdns.auth_udp_cookie_queries
+          history: 7d
+          description: 'Number of UDP queries received with the COOKIE EDNS option'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_udp_cookie_queries
+                - value
+                - ''
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 28b6a81c7f3e41aeb159bf1560987d88
+          name: 'PowerDNS: UDP do queries'
+          type: DEPENDENT
+          key: pdns.auth_udp_do_queries
+          history: 7d
+          description: 'Number of UDP queries received with DO bit'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_udp_do_queries
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 6c48617250514ebc84630d3fcb99160d
+          name: 'PowerDNS: UDP in csum errors'
+          type: DEPENDENT
+          key: pdns.auth_udp_in_csum_errors
+          history: 7d
+          description: 'UDP ''in checksum'' errors'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_udp_in_csum_errors
+                - value
+                - ''
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 916041252b194e019a0ab30eab3262a3
+          name: 'PowerDNS: UDP in errors'
+          type: DEPENDENT
+          key: pdns.auth_udp_in_errors
+          history: 7d
+          description: 'UDP ''in'' errors'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_udp_in_errors
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 3e19ed986c7443279cf855f01e981fac
+          name: 'PowerDNS: UDP noport errors'
+          type: DEPENDENT
+          key: pdns.auth_udp_noport_errors
+          history: 7d
+          description: 'UDP ''noport'' errors'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_udp_noport_errors
+                - value
+                - ''
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 0bececd82b984c7fbe7f5554933818d0
+          name: 'PowerDNS: UDP queries'
+          type: DEPENDENT
+          key: pdns.auth_udp_queries
+          history: 7d
+          description: 'Number of UDP queries received'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_udp_queries
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 934098c31c1d499b9a10edbff595b70d
+          name: 'PowerDNS: UDP recvbuf errors'
+          type: DEPENDENT
+          key: pdns.auth_udp_recvbuf_errors
+          history: 7d
+          description: 'UDP ''recvbuf'' errors'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_udp_recvbuf_errors
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 4427cc481a0b4a3e8264240b48f3a188
+          name: 'PowerDNS: UDP sndbuf errors'
+          type: DEPENDENT
+          key: pdns.auth_udp_sndbuf_errors
+          history: 7d
+          description: 'UDP ''sndbuf'' errors'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_udp_sndbuf_errors
+                - value
+                - ''
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 27ef02b66552453f84db107666d1dc6b
+          name: 'PowerDNS: unauth packets'
+          type: DEPENDENT
+          key: pdns.auth_unauth_packets
+          history: 7d
+          description: 'Number of times a zone we are not auth for was queried'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_unauth_packets
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 7f9f3ec0b6dd4d69859a53cf120f88bc
+          name: 'PowerDNS: Uptime'
+          type: DEPENDENT
+          key: pdns.auth_uptime
+          history: 7d
+          description: 'Uptime of process in seconds'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_uptime
+                - value
+                - ''
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+          triggers:
+            - uuid: e85690c2b4ec460dae0cf77e31a0c226
+              expression: 'nodata(/PowerDNS Authoritative Server by Zabbix Agent 2/pdns.auth_uptime,300)=1'
+              name: 'PowerDNS is not responding'
+              priority: HIGH
+        - uuid: 2ea3e2d3b3c841c2983146a57dd945f4
+          name: 'PowerDNS: User msec'
+          type: DEPENDENT
+          key: pdns.auth_user_msec
+          history: 7d
+          description: 'Number of msec spent in user time'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_user_msec
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 77afa0e2816e4733a98655f463225650
+          name: 'PowerDNS: XFR queue'
+          type: DEPENDENT
+          key: pdns.auth_xfr_queue
+          history: 7d
+          description: 'Size of the queue of zones to be XFRd'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_xfr_queue
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: df0c3747081f4320b95959a47fe571f7
+          name: 'PowerDNS: Zone cache hit'
+          type: DEPENDENT
+          key: pdns.auth_zone_cache_hit
+          history: 7d
+          description: 'Number of zone cache hits'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_zone_cache_hit
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 8dd346880dc84e07814ef54096b99e3a
+          name: 'PowerDNS: Zone cache miss'
+          type: DEPENDENT
+          key: pdns.auth_zone_cache_miss
+          history: 7d
+          description: 'Number of zone cache misses'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_zone_cache_miss
+                - value
+                - ''
+            - type: SIMPLE_CHANGE
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 83b670ce89b84d5b98abc684c7d2f06c
+          name: 'PowerDNS: Zone cache size'
+          type: DEPENDENT
+          key: pdns.auth_zone_cache_size
+          history: 7d
+          description: 'Number of entries in the zone cache'
+          preprocessing:
+            - type: PROMETHEUS_PATTERN
+              parameters:
+                - pdns_auth_zone_cache_size
+                - value
+                - ''
+          master_item:
+            key: pdns.get_metrics
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 34b2d8acb581428289842e1f7c64aa26
+          name: 'PowerDNS by HTTP'
+          type: HTTP_AGENT
+          key: pdns.get_metrics
+          history: 7d
+          value_type: CHAR
+          timeout: 3s
+          url: '{$PDNS.SCHEME}://{$PDNS.HOST}:{$PDNS.PORT}/metrics'
+          tags:
+            - tag: Application
+              value: PowerDNS
+        - uuid: 6a4163ae6674420fa9d5c1daf4b22496
+          name: 'PowerDNS: Number of processes'
+          key: 'proc.num[pdns_server]'
+          history: 7d
+          tags:
+            - tag: Application
+              value: PowerDNS
+          triggers:
+            - uuid: 576a8d6552ab4b64b5def66241b6a4e5
+              expression: 'last(/PowerDNS Authoritative Server by Zabbix Agent 2/proc.num[pdns_server])=0'
+              name: 'PowerDNS is not running'
+              priority: HIGH
+      tags:
+        - tag: class
+          value: software
+        - tag: target
+          value: pdns_auth
+      macros:
+        - macro: '{$PDNS.HOST}'
+          value: localhost
+          description: 'PowerDNS webserver host'
+        - macro: '{$PDNS.PORT}'
+          value: '8081'
+          description: 'PowerDNS webserver port'
+        - macro: '{$PDNS.SCHEME}'
+          value: http
+          description: 'PowerDNS webserver scheme'
