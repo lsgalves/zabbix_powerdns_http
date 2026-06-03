@@ -1843,3 +1843,377 @@ zabbix_export:
         - macro: '{$PDNS.SCHEME}'
           value: http
           description: 'PowerDNS webserver scheme'
+      dashboards:
+        - uuid: 96f85302930d4744a5f23c761c30425b
+          name: 'PowerDNS Authoritative Server'
+          pages:
+            - widgets:
+                - type: honeycomb
+                  name: 'PowerDNS: Security status'
+                  width: '18'
+                  height: '4'
+                  fields:
+                    - type: STRING
+                      name: items.0
+                      value: 'PowerDNS: Security status'
+                    - type: STRING
+                      name: reference
+                      value: AAAAA
+                    - type: INTEGER
+                      name: secondary_label_decimal_places
+                      value: '0'
+                    - type: STRING
+                      name: thresholds.0.color
+                      value: '878787'
+                    - type: STRING
+                      name: thresholds.0.threshold
+                      value: '0'
+                    - type: STRING
+                      name: thresholds.1.color
+                      value: 33a02c
+                    - type: STRING
+                      name: thresholds.1.threshold
+                      value: '1'
+                    - type: STRING
+                      name: thresholds.2.color
+                      value: e69d00
+                    - type: STRING
+                      name: thresholds.2.threshold
+                      value: '2'
+                    - type: STRING
+                      name: thresholds.3.color
+                      value: e31a1c
+                    - type: STRING
+                      name: thresholds.3.threshold
+                      value: '3'
+                - type: item
+                  name: 'PowerDNS: Version'
+                  x: '18'
+                  width: '18'
+                  height: '4'
+                  hide_header: 'YES'
+                  fields:
+                    - type: STRING
+                      name: description
+                      value: Version
+                    - type: INTEGER
+                      name: desc_size
+                      value: '12'
+                    - type: ITEM
+                      name: itemid.0
+                      value:
+                        host: 'PowerDNS Authoritative Server by Zabbix Agent 2'
+                        key: pdns.auth_info
+                    - type: INTEGER
+                      name: show.0
+                      value: '2'
+                    - type: INTEGER
+                      name: show.1
+                      value: '1'
+                - type: item
+                  name: 'PowerDNS: Uptime'
+                  x: '36'
+                  width: '18'
+                  height: '4'
+                  hide_header: 'YES'
+                  fields:
+                    - type: INTEGER
+                      name: decimal_places
+                      value: '0'
+                    - type: STRING
+                      name: description
+                      value: Uptime
+                    - type: INTEGER
+                      name: desc_size
+                      value: '12'
+                    - type: ITEM
+                      name: itemid.0
+                      value:
+                        host: 'PowerDNS Authoritative Server by Zabbix Agent 2'
+                        key: pdns.auth_uptime
+                    - type: INTEGER
+                      name: show.0
+                      value: '2'
+                    - type: INTEGER
+                      name: show.1
+                      value: '1'
+                - type: item
+                  name: 'PowerDNS: Latency'
+                  x: '54'
+                  width: '18'
+                  height: '4'
+                  hide_header: 'YES'
+                  fields:
+                    - type: INTEGER
+                      name: decimal_places
+                      value: '0'
+                    - type: STRING
+                      name: description
+                      value: 'Answer latency (us)'
+                    - type: INTEGER
+                      name: desc_size
+                      value: '12'
+                    - type: ITEM
+                      name: itemid.0
+                      value:
+                        host: 'PowerDNS Authoritative Server by Zabbix Agent 2'
+                        key: pdns.auth_latency
+                    - type: INTEGER
+                      name: show.0
+                      value: '2'
+                    - type: INTEGER
+                      name: show.1
+                      value: '1'
+                - type: svggraph
+                  name: 'Queries per second'
+                  'y': '4'
+                  width: '36'
+                  height: '5'
+                  fields:
+                    - type: STRING
+                      name: ds.0.color.0
+                      value: 1f78b4
+                    - type: STRING
+                      name: ds.0.color.1
+                      value: 33a02c
+                    - type: INTEGER
+                      name: ds.0.dataset_type
+                      value: '0'
+                    - type: ITEM
+                      name: ds.0.itemids.0
+                      value:
+                        host: 'PowerDNS Authoritative Server by Zabbix Agent 2'
+                        key: pdns.auth_udp_queries
+                    - type: ITEM
+                      name: ds.0.itemids.1
+                      value:
+                        host: 'PowerDNS Authoritative Server by Zabbix Agent 2'
+                        key: pdns.auth_tcp_queries
+                    - type: INTEGER
+                      name: legend_lines
+                      value: '2'
+                    - type: STRING
+                      name: reference
+                      value: AAAAB
+                - type: svggraph
+                  name: 'Answers by response code'
+                  x: '36'
+                  'y': '4'
+                  width: '36'
+                  height: '5'
+                  fields:
+                    - type: STRING
+                      name: ds.0.color.0
+                      value: 33a02c
+                    - type: STRING
+                      name: ds.0.color.1
+                      value: ff7f00
+                    - type: STRING
+                      name: ds.0.color.2
+                      value: e31a1c
+                    - type: INTEGER
+                      name: ds.0.dataset_type
+                      value: '0'
+                    - type: ITEM
+                      name: ds.0.itemids.0
+                      value:
+                        host: 'PowerDNS Authoritative Server by Zabbix Agent 2'
+                        key: pdns.auth_noerror_packets
+                    - type: ITEM
+                      name: ds.0.itemids.1
+                      value:
+                        host: 'PowerDNS Authoritative Server by Zabbix Agent 2'
+                        key: pdns.auth_nxdomain_packets
+                    - type: ITEM
+                      name: ds.0.itemids.2
+                      value:
+                        host: 'PowerDNS Authoritative Server by Zabbix Agent 2'
+                        key: pdns.auth_servfail_packets
+                    - type: INTEGER
+                      name: legend_lines
+                      value: '3'
+                    - type: STRING
+                      name: reference
+                      value: AAAAC
+                - type: svggraph
+                  name: 'Packet cache hit / miss'
+                  'y': '9'
+                  width: '36'
+                  height: '5'
+                  fields:
+                    - type: STRING
+                      name: ds.0.color.0
+                      value: 33a02c
+                    - type: STRING
+                      name: ds.0.color.1
+                      value: e31a1c
+                    - type: INTEGER
+                      name: ds.0.dataset_type
+                      value: '0'
+                    - type: ITEM
+                      name: ds.0.itemids.0
+                      value:
+                        host: 'PowerDNS Authoritative Server by Zabbix Agent 2'
+                        key: pdns.auth_packetcache_hit
+                    - type: ITEM
+                      name: ds.0.itemids.1
+                      value:
+                        host: 'PowerDNS Authoritative Server by Zabbix Agent 2'
+                        key: pdns.auth_packetcache_miss
+                    - type: INTEGER
+                      name: legend_lines
+                      value: '2'
+                    - type: STRING
+                      name: reference
+                      value: AAAAD
+                - type: svggraph
+                  name: 'Query latency breakdown (us)'
+                  x: '36'
+                  'y': '9'
+                  width: '36'
+                  height: '5'
+                  fields:
+                    - type: STRING
+                      name: ds.0.color.0
+                      value: 1f78b4
+                    - type: STRING
+                      name: ds.0.color.1
+                      value: 33a02c
+                    - type: STRING
+                      name: ds.0.color.2
+                      value: e31a1c
+                    - type: STRING
+                      name: ds.0.color.3
+                      value: ff7f00
+                    - type: STRING
+                      name: ds.0.color.4
+                      value: 6a3d9a
+                    - type: INTEGER
+                      name: ds.0.dataset_type
+                      value: '0'
+                    - type: ITEM
+                      name: ds.0.itemids.0
+                      value:
+                        host: 'PowerDNS Authoritative Server by Zabbix Agent 2'
+                        key: pdns.auth_latency
+                    - type: ITEM
+                      name: ds.0.itemids.1
+                      value:
+                        host: 'PowerDNS Authoritative Server by Zabbix Agent 2'
+                        key: pdns.auth_backend_latency
+                    - type: ITEM
+                      name: ds.0.itemids.2
+                      value:
+                        host: 'PowerDNS Authoritative Server by Zabbix Agent 2'
+                        key: pdns.auth_cache_latency
+                    - type: ITEM
+                      name: ds.0.itemids.3
+                      value:
+                        host: 'PowerDNS Authoritative Server by Zabbix Agent 2'
+                        key: pdns.auth_receive_latency
+                    - type: ITEM
+                      name: ds.0.itemids.4
+                      value:
+                        host: 'PowerDNS Authoritative Server by Zabbix Agent 2'
+                        key: pdns.auth_send_latency
+                    - type: INTEGER
+                      name: legend_lines
+                      value: '5'
+                    - type: STRING
+                      name: reference
+                      value: AAAAE
+                - type: svggraph
+                  name: 'Backend & recursion'
+                  'y': '14'
+                  width: '36'
+                  height: '5'
+                  fields:
+                    - type: STRING
+                      name: ds.0.color.0
+                      value: 1f78b4
+                    - type: STRING
+                      name: ds.0.color.1
+                      value: 6a3d9a
+                    - type: STRING
+                      name: ds.0.color.2
+                      value: e31a1c
+                    - type: INTEGER
+                      name: ds.0.dataset_type
+                      value: '0'
+                    - type: ITEM
+                      name: ds.0.itemids.0
+                      value:
+                        host: 'PowerDNS Authoritative Server by Zabbix Agent 2'
+                        key: pdns.auth_backend_queries
+                    - type: ITEM
+                      name: ds.0.itemids.1
+                      value:
+                        host: 'PowerDNS Authoritative Server by Zabbix Agent 2'
+                        key: pdns.auth_recursing_questions
+                    - type: ITEM
+                      name: ds.0.itemids.2
+                      value:
+                        host: 'PowerDNS Authoritative Server by Zabbix Agent 2'
+                        key: pdns.auth_recursion_unanswered
+                    - type: INTEGER
+                      name: legend_lines
+                      value: '3'
+                    - type: STRING
+                      name: reference
+                      value: AAAAF
+                - type: svggraph
+                  name: 'Errors, drops & timeouts'
+                  x: '36'
+                  'y': '14'
+                  width: '36'
+                  height: '5'
+                  fields:
+                    - type: STRING
+                      name: ds.0.color.0
+                      value: e31a1c
+                    - type: STRING
+                      name: ds.0.color.1
+                      value: ff7f00
+                    - type: STRING
+                      name: ds.0.color.2
+                      value: b15928
+                    - type: STRING
+                      name: ds.0.color.3
+                      value: 6a3d9a
+                    - type: STRING
+                      name: ds.0.color.4
+                      value: '878787'
+                    - type: INTEGER
+                      name: ds.0.dataset_type
+                      value: '0'
+                    - type: ITEM
+                      name: ds.0.itemids.0
+                      value:
+                        host: 'PowerDNS Authoritative Server by Zabbix Agent 2'
+                        key: pdns.auth_corrupt_packets
+                    - type: ITEM
+                      name: ds.0.itemids.1
+                      value:
+                        host: 'PowerDNS Authoritative Server by Zabbix Agent 2'
+                        key: pdns.auth_timedout_packets
+                    - type: ITEM
+                      name: ds.0.itemids.2
+                      value:
+                        host: 'PowerDNS Authoritative Server by Zabbix Agent 2'
+                        key: pdns.auth_overload_drops
+                    - type: ITEM
+                      name: ds.0.itemids.3
+                      value:
+                        host: 'PowerDNS Authoritative Server by Zabbix Agent 2'
+                        key: pdns.auth_servfail_packets
+                    - type: ITEM
+                      name: ds.0.itemids.4
+                      value:
+                        host: 'PowerDNS Authoritative Server by Zabbix Agent 2'
+                        key: pdns.auth_unauth_packets
+                    - type: INTEGER
+                      name: legend_lines
+                      value: '5'
+                    - type: STRING
+                      name: reference
+                      value: AAAAG
